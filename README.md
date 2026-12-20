@@ -1,3 +1,4 @@
+if you want me happy give me a star
 # Passforge
 
 A free, private, browser-only strong password generator — plus name and email idea forgers. Hard to guess, easy to use.

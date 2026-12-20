@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="meta.title">Passforge — Free Strong Password Generator</title>
+    <meta
+      name="description"
+      content="Generate strong, random passwords for free — plus game names and email address ideas — created privately in your browser and never sent or stored."
+      data-i18n-attr="content:meta.description"
+    >
+    <meta name="theme-color" content="#f3efe4">
+    <meta property="og:title" content="Passforge — Hard to guess. Easy to use." data-i18n-attr="content:meta.ogTitle">
+    <meta
+      property="og:description"
+      content="A free, private, browser-only strong password generator, plus name and email idea forgers. Zero tracking, no sign-up."
+      data-i18n-attr="content:meta.ogDescription"
+    >
+    <meta property="og:type" content="website">
+    <script>
+      // Apply the saved or browser language before first paint to avoid a flash
+      // of the wrong direction. The module i18n layer does the real translating.
+      (function () {
+        var language = "en";
+        try {
+          var saved = window.localStorage.getItem("passforge.lang");
+          if (saved === "ar" || saved === "en") {
+            language = saved;
+          } else if (String(navigator.language || "en").slice(0, 2).toLowerCase() === "ar") {
+            language = "ar";
+          }
+        } catch (error) {
+          // Storage may be blocked; still honour the browser language.
+          if (String(navigator.language || "en").slice(0, 2).toLowerCase() === "ar") {
+            language = "ar";
+          }
+        }
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link
+      rel="preload"
+      href="assets/fonts/archivo-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="assets/fonts/instrument-serif-italic-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#generator" data-i18n="skip.link">Skip to password generator</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Passforge home" data-i18n-attr="aria-label:brand.home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <path
+                d="M16 4c1.2 6.6 5.4 10.8 12 12-6.6 1.2-10.8 5.4-12 12-1.2-6.6-5.4-10.8-12-12 6.6-1.2 10.8-5.4 12-12Z"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">passforge<span class="brand-dot" aria-hidden="true"></span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+          <a href="#more-forges" data-i18n="nav.more">More forges</a>
+          <a href="#how-it-works" data-i18n="nav.how">How it works</a>
+          <a href="#the-math" data-i18n="nav.math">The math</a>
+          <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Language"
+            data-i18n-attr="aria-label:lang.group"
+          >
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang="en"
+              lang="en"
+              dir="ltr"
+              aria-pressed="true"
+            >EN</button>
+            <button
+              class="lang-btn"
+              type="button"
+              data-lang="ar"
+              lang="ar"
+              dir="rtl"
+              aria-pressed="false"
+            >عربي</button>
+          </div>
+          <span class="header-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span data-i18n="header.pill">100% free</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ───────────────────────────── Hero + generator ───────────────────────────── -->
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Free password generator</span>
+          </p>
+
+          <h1 id="hero-title">
+            <span class="h1-bold" data-i18n="hero.h1bold">Hard to guess.</span>
+            <span class="h1-serif" data-i18n="hero.h1serif">Easy to use.</span>
+          </h1>
+
+          <p class="lede" data-i18n="hero.lede">
+            Forge passwords that would take the world's computers longer than the age of
+            the universe to crack — free, instant, and built right in your browser.
+          </p>
+
+          <ul class="trust-list">
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+              </span>
+              <span data-i18n="hero.trust1">Runs entirely in your browser</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+              </span>
+              <span data-i18n="hero.trust2">Nothing is sent, saved, or tracked</span>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+              </span>
+              <span data-i18n="hero.trust3">Free forever. No account needed.</span>
+            </li>
+          </ul>
+
+          <div
+            class="hero-stats"
+            role="group"
+            aria-label="Passforge defaults"
+            data-i18n-attr="aria-label:stats.aria"
+          >
+            <div>
+              <strong>24</strong>
+              <span data-i18n="stats.chars">characters by default</span>
+            </div>
+            <div>
+              <strong>155</strong>
+              <span data-i18n="stats.bits">bits of entropy</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span data-i18n="stats.stored">passwords stored</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="generator-wrap">
+          <section class="generator-card" id="generator" aria-labelledby="generator-title">
+            <div class="gen-head">
+              <h2 class="gen-title" id="generator-title">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="gen.title">Your password</span>
+              </h2>
+              <span class="gen-badge">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+                <span data-i18n="gen.badge">Local only</span>
+              </span>
+            </div>
+
+            <div class="password-shell">
+              <output
+                class="password-output"
+                id="passwordOutput"
+                dir="ltr"
+                aria-label="Generated password"
+                aria-live="off"
+                spellcheck="false"
+                data-i18n-attr="aria-label:gen.outputAria"
+              ></output>
+              <button
+                class="copy-btn"
+                id="copyBtn"
+                type="button"
+                aria-label="Copy password to clipboard"
+                data-i18n-attr="aria-label:gen.copyAria"
+              >
+                <svg
+                  class="icon-copy"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+                  <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+                </svg>
+                <svg
+                  class="icon-check"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="m4.5 12.5 5 5L19.5 6.5"/>
+                </svg>
+                <span id="copyLabel" data-i18n="copy.copy">Copy</span>
+              </button>
+            </div>
+
+            <div class="strength" id="strength" data-level="5">
+              <div class="strength-head">
+                <span class="label" data-i18n="strength.label">Strength</span>
+                <span class="strength-label" id="strengthLabel" data-i18n="strength.5">Fort Knox</span>
+              </div>
+              <div
+                class="strength-meter"
+                id="strengthMeter"
+                role="meter"
+                aria-label="Password strength"
+                data-i18n-attr="aria-label:strength.meterAria"
+                aria-valuemin="1"
+                aria-valuemax="5"
+                aria-valuenow="5"
+                aria-valuetext="Fort Knox, 155 bits of entropy"
+              >
+                <span class="seg is-on"></span>
+                <span class="seg is-on"></span>
+                <span class="seg is-on"></span>
+                <span class="seg is-on"></span>
+                <span class="seg is-on"></span>
+              </div>
+              <div class="strength-meta">
+                <span class="meta-item"><strong id="entropyValue">155</strong> <span data-i18n="gen.bitsUnit">bits of entropy</span></span>
+                <span class="meta-divider" aria-hidden="true"></span>
+                <span class="meta-item"><span data-i18n="gen.crackPrefix">Est. crack time:</span> <strong id="crackTime">7.4 × 10<sup>27</sup> years</strong></span>
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="control-block">
+                <div class="control-head">
+                  <div class="length-label">
+                    <label class="label" for="lengthSlider" data-i18n="gen.length">Length</label>
+                    <output class="length-value" id="lengthValue" for="lengthSlider">24</output>
+                  </div>
+                  <div
+                    class="presets"
+                    role="group"
+                    aria-label="Length presets"
+                    data-i18n-attr="aria-label:gen.presetsAria"
+                  >
+                    <button class="preset" type="button" data-length="16" aria-pressed="false">16</button>
+                    <button class="preset is-active" type="button" data-length="24" aria-pressed="true">24</button>
+                    <button class="preset" type="button" data-length="32" aria-pressed="false">32</button>
+                    <button class="preset" type="button" data-length="48" aria-pressed="false">48</button>
+                  </div>
+                </div>
+                <input
+                  class="slider"
+                  id="lengthSlider"
+                  type="range"
+                  min="8"
+                  max="64"
+                  step="1"
+                  value="24"
+                  aria-label="Password length"
+                  aria-valuetext="24 characters"
+                  data-i18n-attr="aria-label:gen.lengthSliderAria"
+                >
+              </div>
+
+              <div class="control-block" role="group" aria-labelledby="charsetLegend">
+                <span class="label control-label" id="charsetLegend" data-i18n="gen.charsetLegend">Character types</span>
+                <div class="toggle-grid">
+                  <label class="toggle">
+                    <input type="checkbox" id="optUpper" data-option="uppercase" checked>
+                    <span class="toggle-ui" aria-hidden="true"><span class="toggle-knob"></span></span>
+                    <span class="toggle-text">
+                      <span class="toggle-name" data-i18n="gen.upper">Uppercase</span>
+                      <span class="toggle-sample">A–Z</span>
+                    </span>
+                  </label>
+
+                  <label class="toggle">
+                    <input type="checkbox" id="optLower" data-option="lowercase" checked>
+                    <span class="toggle-ui" aria-hidden="true"><span class="toggle-knob"></span></span>
+                    <span class="toggle-text">
+                      <span class="toggle-name" data-i18n="gen.lower">Lowercase</span>
+                      <span class="toggle-sample">a–z</span>
+                    </span>
+                  </label>
+
+                  <label class="toggle">
+                    <input type="checkbox" id="optNumbers" data-option="numbers" checked>
+                    <span class="toggle-ui" aria-hidden="true"><span class="toggle-knob"></span></span>
+                    <span class="toggle-text">
+                      <span class="toggle-name" data-i18n="gen.numbers">Numbers</span>
+                      <span class="toggle-sample">0–9</span>
+                    </span>
+                  </label>
+
+                  <label class="toggle">
+                    <input type="checkbox" id="optSymbols" data-option="symbols" checked>
+                    <span class="toggle-ui" aria-hidden="true"><span class="toggle-knob"></span></span>
+                    <span class="toggle-text">
+                      <span class="toggle-name" data-i18n="gen.symbols">Symbols</span>
+                      <span class="toggle-sample">!@#$%</span>
+                    </span>
+                  </label>
+
+                  <label class="toggle toggle--wide">
+                    <input type="checkbox" id="optAmbiguous" data-option="excludeAmbiguous">
+                    <span class="toggle-ui" aria-hidden="true"><span class="toggle-knob"></span></span>
+                    <span class="toggle-text">
+                      <span class="toggle-name" data-i18n="gen.ambiguous">Exclude look-alikes</span>
+                      <span class="toggle-sample" data-i18n-html="gen.ambiguousSample">Drops 0 O o 1 l I |</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="gen-foot">
+              <button class="regen-btn" id="regenBtn" type="button">
+                <svg
+                  id="regenIcon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/>
+                  <path d="M4 4v4h4"/>
+                  <path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/>
+                  <path d="M20 20v-4h-4"/>
+                </svg>
+                <span data-i18n="gen.regen">Generate another password</span>
+              </button>
+              <p class="gen-note">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                </svg>
+                <span data-i18n="gen.note">Nothing is stored or sent</span>
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── Ticker ───────────────────────────── -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span data-i18n="ticker.random">Cryptographically random</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.extras">Passwords, names &amp; emails</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.free">100% free forever</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.tracking">Zero tracking</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.signup">No sign-up needed</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.offline">Works offline</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.stored">Nothing stored</span><i class="ticker-star"></i>
+          </div>
+          <div class="ticker-group">
+            <span data-i18n="ticker.random">Cryptographically random</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.extras">Passwords, names &amp; emails</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.free">100% free forever</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.tracking">Zero tracking</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.signup">No sign-up needed</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.offline">Works offline</span><i class="ticker-star"></i>
+            <span data-i18n="ticker.stored">Nothing stored</span><i class="ticker-star"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ───────────────────────────── More forges ───────────────────────────── -->
+      <section class="section extras-section" id="more-forges" aria-labelledby="extras-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker" data-i18n="extras.kicker">More forges</p>
+              <h2 class="section-title" id="extras-title" data-i18n-html="extras.title">
+                A name. An email.<br>
+                <em>Both yours.</em>
+              </h2>
+            </div>
+            <p class="section-intro" data-i18n="extras.intro">
+              Pick a game tag, a username, or an email idea — made in the same
+              private, browser-only way as your password.
+            </p>
+          </div>
+
+          <div class="extras-grid">
+            <!-- Name forger -->
+            <article class="forge-card" aria-labelledby="name-forge-title">
+              <header class="forge-head">
+                <div>
+                  <p class="forge-kicker" data-i18n="forge.name.kicker">Name forger</p>
+                  <h3 id="name-forge-title" data-i18n="forge.name.title">For games. Or anything.</h3>
+                </div>
+                <span class="forge-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                  >
+                    <path d="M7.5 8h9a4 4 0 0 1 3.9 3.1l.9 4a2.8 2.8 0 0 1-4.9 2.3L15 16H9l-1.4 1.4a2.8 2.8 0 0 1-4.9-2.3l.9-4A4 4 0 0 1 7.5 8Z"/>
+                    <path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/>
+                  </svg>
+                </span>
+              </header>
+
+              <div class="forge-output-row">
+                <output
+                  class="forge-output"
+                  id="nameOutput"
+                  dir="ltr"
+                  aria-label="Generated name"
+                  aria-live="off"
+                  spellcheck="false"
+                  data-i18n-attr="aria-label:forge.name.outputAria"
+                >NeonFalcon77</output>
+                <button
+                  class="copy-btn"
+                  id="nameCopyBtn"
+                  type="button"
+                  aria-label="Copy name to clipboard"
+                  data-i18n-attr="aria-label:forge.name.copyAria"
+                >
+                  <svg
+                    class="icon-copy"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+                    <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+                  </svg>
+                  <svg
+                    class="icon-check"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m4.5 12.5 5 5L19.5 6.5"/>
+                  </svg>
+                  <span id="nameCopyLabel" data-i18n="copy.copy">Copy</span>
+                </button>
+              </div>
+              <p class="forge-hint" data-i18n="forge.name.hint">For games, profiles, or anything else. Nothing is saved.</p>
+
+              <div class="forge-controls">
+                <div class="forge-control">
+                  <span class="forge-label" id="nameVibeLabel" data-i18n="forge.name.vibe">Vibe</span>
+                  <div class="chip-row" role="radiogroup" aria-labelledby="nameVibeLabel">
+                    <label class="chip">
+                      <input type="radio" name="nameVibe" value="gamer" checked>
+                      <span data-i18n="forge.name.vibe.gamer">Gamer</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="nameVibe" value="fantasy">
+                      <span data-i18n="forge.name.vibe.fantasy">Fantasy</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="nameVibe" value="cozy">
+                      <span data-i18n="forge.name.vibe.cozy">Cozy</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="nameVibe" value="funny">
+                      <span data-i18n="forge.name.vibe.funny">Funny</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="forge-control">
+                  <div class="forge-control-head">
+                    <span class="forge-label" id="nameFormatLabel" data-i18n="forge.name.lettering">Lettering</span>
+                    <label class="mini-switch">
+                      <input type="checkbox" id="nameNumbers" checked>
+                      <span class="mini-switch-ui" aria-hidden="true"><span></span></span>
+                      <span class="mini-switch-label" data-i18n="forge.name.numbers">Add numbers</span>
+                    </label>
+                  </div>
+                  <div class="chip-row" role="radiogroup" aria-labelledby="nameFormatLabel">
+                    <label class="chip">
+                      <input type="radio" name="nameFormat" value="pascal" checked>
+                      <span>PascalCase</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="nameFormat" value="lower">
+                      <span>lowercase</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="nameFormat" value="snake">
+                      <span>snake_case</span>
+                    </label>
+                    <label class="chip">
+                      <input type="radio" name="nameFormat" value="kebab">
+                      <span>kebab-case</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button class="forge-btn" id="nameRegenBtn" type="button">
+                <svg
+                  id="nameRegenIcon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/>
+                  <path d="M4 4v4h4"/>
+                  <path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/>
+                  <path d="M20 20v-4h-4"/>
+                </svg>
+                <span data-i18n="forge.name.button">Forge another name</span>
+              </button>
+            </article>
+
+            <!-- Email forger -->
+            <article class="forge-card" aria-labelledby="email-forge-title">
+              <header class="forge-head">
+                <div>
+                  <p class="forge-kicker" data-i18n="forge.email.kicker">Email forger</p>
+                  <h3 id="email-forge-title" data-i18n="forge.email.title">An address idea, in seconds.</h3>
+                </div>
+                <span class="forge-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                    <path d="m3.5 7.5 8.5 6 8.5-6"/>
+                  </svg>
+                </span>
+              </header>
+
+              <div class="forge-output-row">
+                <output
+                  class="forge-output forge-output--email"
+                  id="emailOutput"
+                  dir="ltr"
+                  aria-label="Generated email address idea"
+                  aria-live="off"
+                  spellcheck="false"
+                  data-i18n-attr="aria-label:forge.email.outputAria"
+                ><span class="email-local">maya.chen</span><span class="email-domain">@gmail.com</span></output>
+                <button
+                  class="copy-btn"
+                  id="emailCopyBtn"
+                  type="button"
+                  aria-label="Copy email address to clipboard"
+                  data-i18n-attr="aria-label:forge.email.copyAria"
+                >
+                  <svg
+                    class="icon-copy"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+                    <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+                  </svg>
+                  <svg
+                    class="icon-check"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m4.5 12.5 5 5L19.5 6.5"/>
+                  </svg>
+                  <span id="emailCopyLabel" data-i18n="copy.copy">Copy</span>
+                </button>
+              </div>
+              <p class="forge-hint" data-i18n="forge.email.hint">
+                Just an idea — no inbox is created, and availability isn't checked.
+              </p>
+
+              <div class="forge-controls">
+                <div class="forge-control">
+                  <label class="forge-label" for="emailName">
+                    <span data-i18n="forge.email.nameLabel">Your name</span>
+                    <span class="forge-optional" data-i18n="forge.email.optional">optional</span>
+                  </label>
+                  <input
+                    class="text-input"
+                    id="emailName"
+                    name="emailName"
+                    type="text"
+                    dir="auto"
+                    placeholder="e.g. Maya Chen"
+                    data-i18n-attr="placeholder:forge.email.namePlaceholder"
+                    maxlength="40"
+                    autocomplete="off"
+                    autocapitalize="words"
+                    spellcheck="false"
+                  >
+                </div>
+
+                <div class="forge-row">
+                  <div class="forge-row-main">
+                    <span class="forge-label" id="emailStyleLabel" data-i18n="forge.email.style">Style</span>
+                    <div class="chip-row" role="radiogroup" aria-labelledby="emailStyleLabel">
+                      <label class="chip">
+                        <input type="radio" name="emailStyle" value="professional" checked>
+                        <span data-i18n="forge.email.professional">Professional</span>
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="emailStyle" value="casual">
+                        <span data-i18n="forge.email.casual">Casual</span>
+                      </label>
+                      <label class="chip">
+                        <input type="radio" name="emailStyle" value="playful">
+                        <span data-i18n="forge.email.playful">Playful</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="forge-domain">
+                    <label class="forge-label" for="emailDomain" data-i18n="forge.email.domain">Domain</label>
+                    <div class="select-wrap">
+                      <select class="select" id="emailDomain" name="emailDomain" dir="ltr">
+                        <option value="gmail.com" selected>@gmail.com</option>
+                        <option value="outlook.com">@outlook.com</option>
+                        <option value="icloud.com">@icloud.com</option>
+                        <option value="proton.me">@proton.me</option>
+                        <option value="yahoo.com">@yahoo.com</option>
+                      </select>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="m6 9 6 6 6-6"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="forge-btn" id="emailRegenBtn" type="button">
+                <svg
+                  id="emailRegenIcon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/>
+                  <path d="M4 4v4h4"/>
+                  <path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/>
+                  <path d="M20 20v-4h-4"/>
+                </svg>
+                <span data-i18n="forge.email.button">Forge another email</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── How it works ───────────────────────────── -->
+      <section class="section" id="how-it-works" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker" data-i18n="how.kicker">Why Passforge</p>
+              <h2 class="section-title" id="how-title" data-i18n-html="how.title">
+                Strong isn't a setting.<br>
+                <em>It's the default.</em>
+              </h2>
+            </div>
+            <p class="section-intro" data-i18n="how.intro">
+              No tricks, no upsells, no phoning home. Just a seriously strong password,
+              one click away.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                  >
+                    <path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8L11 3Z"/>
+                    <path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"/>
+                  </svg>
+                </span>
+                <span class="feature-num">01 / 03</span>
+              </div>
+              <h3 data-i18n="how.f1.title">Random, not just scrambled.</h3>
+              <p data-i18n-html="how.f1.body">
+                Your password is built from your device's cryptographically secure random
+                generator. No <code>Math.random()</code>, no seeds, no patterns — and
+                rejection sampling keeps every character equally likely.
+              </p>
+              <span class="feature-tag">crypto.getRandomValues()</span>
+            </article>
+
+            <article class="feature">
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                  >
+                    <rect x="3" y="4" width="18" height="12" rx="2.5"/>
+                    <path d="M2 20h20"/>
+                  </svg>
+                </span>
+                <span class="feature-num">02 / 03</span>
+              </div>
+              <h3 data-i18n="how.f2.title">Born and raised on your device.</h3>
+              <p data-i18n="how.f2.body">
+                Passforge runs entirely in your browser as static files. Your password
+                never crosses the network, never touches a server, and is never written
+                to storage. Close the tab and it's gone.
+              </p>
+              <span class="feature-tag" data-i18n="how.f2.tag">0 servers involved</span>
+            </article>
+
+            <article class="feature">
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                  >
+                    <path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>
+                    <circle cx="15" cy="7" r="2"/>
+                    <circle cx="9" cy="17" r="2"/>
+                    <path d="M4 12h16"/>
+                  </svg>
+                </span>
+                <span class="feature-num">03 / 03</span>
+              </div>
+              <h3 data-i18n="how.f3.title">Strong before you touch a thing.</h3>
+              <p data-i18n="how.f3.body">
+                The default is 24 characters drawn from all four character types, with at
+                least one of each guaranteed. That's 155 bits of entropy before you
+                change a single setting.
+              </p>
+              <span class="feature-tag" data-i18n="how.f3.tag">155 bits by default</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── The math ───────────────────────────── -->
+      <section class="math section" id="the-math" aria-labelledby="math-title">
+        <div class="wrap math-grid">
+          <div class="math-copy">
+            <p class="kicker" data-i18n="math.kicker">The math</p>
+            <h2 class="section-title section-title--light" id="math-title" data-i18n-html="math.title">
+              The math is<br>
+              <em>on your side.</em>
+            </h2>
+            <p class="math-lede" data-i18n="math.lede">
+              Password strength is really a guessing game. Every extra character
+              multiplies the number of possible passwords by the size of the character
+              pool. Make the pool bigger and the password longer, and the guesses needed
+              explode.
+            </p>
+
+            <div class="formula">
+              <span class="formula-label" data-i18n="math.formulaLabel">Entropy</span>
+              <span class="formula-body" data-i18n-html="math.formulaBody">length × log<sub>2</sub>(pool)</span>
+            </div>
+
+            <p class="math-note" data-i18n="math.note">
+              Crack times are estimates for an offline attack at 100 billion guesses per
+              second against a randomly generated password, assuming the attacker knows
+              your settings. Real-world attacks vary — and reuse is still the fastest
+              way to lose an account. Use a unique password everywhere and turn on
+              two-factor authentication.
+            </p>
+          </div>
+
+          <div class="receipt-wrap">
+            <div class="receipt">
+              <div class="receipt-top">
+                <span class="receipt-title" data-i18n="math.receiptTitle">Crack-time estimate</span>
+                <span class="receipt-badge" data-i18n="math.receiptBadge">All 4 types</span>
+              </div>
+              <p class="receipt-sub" data-i18n="math.receiptSub">88-character pool · 100 billion guesses/sec</p>
+
+              <div class="table-scroll">
+                <table class="receipt-table">
+                  <caption class="sr-only" data-i18n="math.caption">
+                    Estimated offline crack time by password length when uppercase,
+                    lowercase, numbers, and symbols are all enabled.
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="math.colLength">Length</th>
+                      <th scope="col" data-i18n="math.colEntropy">Entropy</th>
+                      <th scope="col" data-i18n="math.colTime">Time to crack</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">8</th>
+                      <td data-i18n-html="math.row8.bits">52 bits</td>
+                      <td data-i18n-html="math.row8.time">5 hours</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">12</th>
+                      <td data-i18n-html="math.row12.bits">78 bits</td>
+                      <td data-i18n-html="math.row12.time">3.4 × 10<sup>4</sup> years</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">16</th>
+                      <td data-i18n-html="math.row16.bits">103 bits</td>
+                      <td data-i18n-html="math.row16.time">2.0 × 10<sup>12</sup> years</td>
+                    </tr>
+                    <tr class="is-default">
+                      <th scope="row">24</th>
+                      <td data-i18n-html="math.row24.bits">155 bits</td>
+                      <td data-i18n-html="math.row24.time">7.4 × 10<sup>27</sup> years</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="receipt-foot">
+                <span class="receipt-dot" aria-hidden="true"></span>
+                <span data-i18n="math.receiptFoot">Highlighted row is the Passforge default. Average luck assumed.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── FAQ ───────────────────────────── -->
+      <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-grid">
+          <div class="faq-intro">
+            <p class="kicker" data-i18n="faq.kicker">Good questions</p>
+            <h2 class="section-title" id="faq-title" data-i18n-html="faq.title">
+              Before<br>
+              <em>you ask.</em>
+            </h2>
+            <p class="section-intro" data-i18n="faq.intro">
+              Short answers to the things people usually wonder about a free password
+              generator.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span data-i18n="faq.q1">Is Passforge really free?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a1">
+                  Yes — every password, every setting, forever. There's no account
+                  required, no email, no paywall, and no ads. There's nothing to sign
+                  up for and nothing to buy. If you want to support Passforge, just
+                  use it.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q2">Are my passwords sent or stored anywhere?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a2">
+                  No. Generation happens entirely in your browser using JavaScript and
+                  the Web Crypto API. This page loads as static files, makes no network
+                  requests after loading, sets no cookies, and runs no analytics. Close
+                  or refresh the tab and the password is gone — so save it in a password
+                  manager first.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q3">How do I know the randomness is real?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a3">
+                  Passwords come from <code>crypto.getRandomValues()</code>, the browser's
+                  cryptographically secure random number generator. We use rejection
+                  sampling so no character is favored, and a Fisher–Yates shuffle so no
+                  position is favored. No dates, counters, or formulas are involved.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q4">How long should my password be?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a4">
+                  Aim for at least 16 characters on important accounts; the 24-character
+                  default is more than enough for almost anything. Longer is better, and
+                  all four character types are on by default. Watch the strength meter
+                  update as you adjust things.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q5">Can I use one of these for every account?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a5">
+                  Please don't. Use a unique password for every site and keep them in a
+                  password manager. A strong password can't save you if a breach
+                  elsewhere exposes it through reuse. Add two-factor authentication
+                  wherever it's offered.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q6">What if a site won't accept symbols or long passwords?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a6">
+                  Uncheck Symbols or shorten the length — letter-and-number passwords are
+                  still strong at 20+ characters. If a site caps you at, say, 12
+                  characters, generate a fresh 12-character password just for that site
+                  and let your password manager remember it.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q7">What are the name and email forgers for?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a7">
+                  They're quick idea generators for game tags, usernames, profile
+                  names, and email address patterns. Names come from small curated word
+                  pools, and email ideas use the optional name you type or a random one.
+                  Both use the same secure randomness as passwords and run entirely in
+                  your browser. Nothing is registered, sent, or checked for
+                  availability — and a name typed into the email forger is never saved.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span data-i18n="faq.q8">Does it work offline?</span>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    focusable="false"
+                  >
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p data-i18n-html="faq.a8">
+                  Once this page has loaded, yes. Everything is self-contained, so you
+                  can keep the tab open or save the page and generate passwords without a
+                  connection.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────────── CTA ───────────────────────────── -->
+      <section class="cta wrap" aria-labelledby="cta-title">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <p class="cta-kicker" data-i18n="cta.kicker">No sign-up needed. No catch.</p>
+            <h2 class="cta-title" id="cta-title" data-i18n-html="cta.title">
+              Your next password is<br>
+              <em>already hard.</em>
+            </h2>
+            <p class="cta-text" data-i18n="cta.text">
+              24 characters. 155 bits of entropy. Zero cost. Go on — forge one.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <button class="cta-btn" id="ctaBtn" type="button">
+              <span data-i18n="cta.button">Forge a new password</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M7 17 17 7"/>
+                <path d="M8 7h9v9"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand brand--light" href="#top" aria-label="Passforge home" data-i18n-attr="aria-label:brand.home">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" focusable="false">
+                  <path
+                    d="M16 4c1.2 6.6 5.4 10.8 12 12-6.6 1.2-10.8 5.4-12 12-1.2-6.6-5.4-10.8-12-12 6.6-1.2 10.8-5.4 12-12Z"
+                  />
+                </svg>
+              </span>
+              <span class="brand-name">passforge<span class="brand-dot" aria-hidden="true"></span></span>
+            </a>
+            <p data-i18n="footer.tagline">Strong passwords, names, and email ideas. Free forever, forged in your browser.</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Footer" data-i18n-attr="aria-label:footer.navAria">
+            <a href="#generator" data-i18n="footer.link.generator">Password generator</a>
+            <a href="#more-forges" data-i18n="footer.link.more">More forges</a>
+            <a href="#how-it-works" data-i18n="footer.link.how">How it works</a>
+            <a href="#the-math" data-i18n="footer.link.math">The math</a>
+            <a href="#faq" data-i18n="footer.link.faq">FAQ</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> <span data-i18n="footer.copy">Passforge. No accounts required, no ads, no catch.</span></span>
+          <a class="back-top" href="#top">
+            <span data-i18n="footer.backTop">Back to top</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 19V5"/>
+              <path d="m5 12 7-7 7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="sr-only" id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="noscript-banner" data-i18n="noscript">
+        Passforge needs JavaScript to generate passwords, names, and email ideas
+        securely in your browser. Please enable it and reload the page.
+      </div>
+    </noscript>
+  </body>
+</html>

@@ -20,7 +20,7 @@ import {
   readSavedLocale,
   setLocale,
   t,
-} from "./i18n.js";
+} from "./i18n.js?v=2";
 
 /* ───────────────────────────── State + elements ───────────────────────────── */
 
@@ -56,7 +56,7 @@ const els = {
   crackTime: byId("crackTime"),
   lengthSlider: byId("lengthSlider"),
   lengthValue: byId("lengthValue"),
-  presets: Array.from(document.querySelectorAll(".preset")),
+  presets: Array.from(document.querySelectorAll(".preset[data-length]")),
   optionInputs: Array.from(document.querySelectorAll(".toggle input[data-option]")),
   regenBtn: byId("regenBtn"),
   regenIcon: byId("regenIcon"),

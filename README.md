@@ -33,6 +33,8 @@ npm start          # http://127.0.0.1:4173
 
 To deploy, upload `index.html`, `styles.css`, `app.js`, `generator.js`, `passphrase.js`, `words.js`, `extras.js`, `i18n.js`, and the `assets/` folder to any static host (GitHub Pages, Netlify, Cloudflare Pages, S3, etc.). Note: ES modules need to be served over `http(s)://`; opening `index.html` directly through `file://` is blocked by browser CORS rules.
 
+When shipping an update, bump the `?v=` cache-busting query on `styles.css`, `app.js`, and changed module imports (such as `i18n.js`) together so browsers cannot combine fresh HTML with stale cached JavaScript after a deploy.
+
 ## Tests
 
 ```bash

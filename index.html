@@ -424,6 +424,225 @@
         </div>
       </div>
 
+      <!-- ───────────────────────────── Passphrase generator ───────────────────────────── -->
+      <section class="section passphrase-section" id="passphrase-generator" aria-labelledby="passphrase-title">
+        <div class="wrap passphrase-layout">
+          <div class="passphrase-copy">
+            <p class="kicker" data-i18n="pass.kicker">Passphrase generator</p>
+            <h2 class="section-title" id="passphrase-title" data-i18n-html="pass.title">
+              Words you can remember.<br>
+              <em>Still hard to guess.</em>
+            </h2>
+            <p class="section-intro" data-i18n="pass.intro">
+              Build a random passphrase from a local list of 2,411 common English
+              words — nothing is fetched or stored.
+            </p>
+          </div>
+
+          <div class="generator-wrap">
+            <article class="generator-card passphrase-card" aria-labelledby="passphrase-card-title">
+              <div class="gen-head">
+                <h3 class="gen-title" id="passphrase-card-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span data-i18n="pass.cardTitle">Your passphrase</span>
+                </h3>
+                <span class="gen-badge">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                  </svg>
+                  <span data-i18n="gen.badge">Local only</span>
+                </span>
+              </div>
+
+              <div class="password-shell passphrase-shell">
+                <output
+                  class="password-output passphrase-output"
+                  id="passphraseOutput"
+                  dir="ltr"
+                  aria-label="Generated passphrase"
+                  aria-live="off"
+                  spellcheck="false"
+                  data-i18n-attr="aria-label:pass.outputAria"
+                ></output>
+                <button
+                  class="copy-btn"
+                  id="passCopyBtn"
+                  type="button"
+                  aria-label="Copy passphrase to clipboard"
+                  data-i18n-attr="aria-label:pass.copyAria"
+                >
+                  <svg
+                    class="icon-copy"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="9" y="9" width="11" height="11" rx="2.5"/>
+                    <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+                  </svg>
+                  <svg
+                    class="icon-check"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="m4.5 12.5 5 5L19.5 6.5"/>
+                  </svg>
+                  <span id="passCopyLabel" data-i18n="copy.copy">Copy</span>
+                </button>
+              </div>
+
+              <div class="strength passphrase-strength">
+                <div class="strength-head">
+                  <span class="label" data-i18n="pass.entropy">Entropy</span>
+                  <span class="pass-bits">
+                    <strong id="passphraseBits">45</strong>
+                    <span data-i18n="gen.bitsUnit">bits of entropy</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="controls passphrase-controls">
+                <div class="control-block">
+                  <div class="control-head">
+                    <div class="length-label">
+                      <label class="label" for="passWordSlider" data-i18n="pass.words">Words</label>
+                      <output class="length-value" id="passWordValue" for="passWordSlider">4</output>
+                    </div>
+                  </div>
+                  <input
+                    class="slider"
+                    id="passWordSlider"
+                    type="range"
+                    min="3"
+                    max="8"
+                    step="1"
+                    value="4"
+                    aria-label="Number of words"
+                    aria-valuetext="4 words"
+                    data-i18n-attr="aria-label:pass.wordsSliderAria"
+                  >
+                </div>
+
+                <div class="control-block">
+                  <div class="control-head pass-separator-head">
+                    <span class="label" id="passSeparatorLabel" data-i18n="pass.separator">Separator</span>
+                    <div
+                      class="presets pass-separators"
+                      role="group"
+                      aria-labelledby="passSeparatorLabel"
+                    >
+                      <button
+                        class="preset is-active"
+                        type="button"
+                        data-separator="dash"
+                        aria-pressed="true"
+                        data-i18n="pass.sep.dash"
+                      >Dash</button>
+                      <button
+                        class="preset"
+                        type="button"
+                        data-separator="space"
+                        aria-pressed="false"
+                        data-i18n="pass.sep.space"
+                      >Space</button>
+                      <button
+                        class="preset"
+                        type="button"
+                        data-separator="dot"
+                        aria-pressed="false"
+                        data-i18n="pass.sep.dot"
+                      >Dot</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="control-block" role="group" aria-labelledby="passOptionsLabel">
+                  <span class="label control-label" id="passOptionsLabel" data-i18n="pass.options">Options</span>
+                  <div class="toggle-grid pass-toggles">
+                    <label class="toggle">
+                      <input type="checkbox" id="passCapitalize">
+                      <span class="toggle-ui" aria-hidden="true"><span class="toggle-knob"></span></span>
+                      <span class="toggle-text">
+                        <span class="toggle-name" data-i18n="pass.capitalize">Capitalize words</span>
+                        <span class="toggle-sample">Aa</span>
+                      </span>
+                    </label>
+
+                    <label class="toggle">
+                      <input type="checkbox" id="passAddNumber">
+                      <span class="toggle-ui" aria-hidden="true"><span class="toggle-knob"></span></span>
+                      <span class="toggle-text">
+                        <span class="toggle-name" data-i18n="pass.addNumber">Add a number</span>
+                        <span class="toggle-sample">10–99</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gen-foot">
+                <button class="regen-btn" id="passRegenBtn" type="button">
+                  <svg
+                    id="passRegenIcon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/>
+                    <path d="M4 4v4h4"/>
+                    <path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/>
+                    <path d="M20 20v-4h-4"/>
+                  </svg>
+                  <span data-i18n="pass.regen">Generate another passphrase</span>
+                </button>
+                <p class="gen-note">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                  </svg>
+                  <span data-i18n="gen.note">Nothing is stored or sent</span>
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ───────────────────────────── More forges ───────────────────────────── -->
       <section class="section extras-section" id="more-forges" aria-labelledby="extras-title">
         <div class="wrap">
@@ -1225,6 +1444,7 @@
 
           <nav class="footer-nav" aria-label="Footer" data-i18n-attr="aria-label:footer.navAria">
             <a href="#generator" data-i18n="footer.link.generator">Password generator</a>
+            <a href="#passphrase-generator" data-i18n="footer.link.passphrase">Passphrase generator</a>
             <a href="#more-forges" data-i18n="footer.link.more">More forges</a>
             <a href="#how-it-works" data-i18n="footer.link.how">How it works</a>
             <a href="#the-math" data-i18n="footer.link.math">The math</a>

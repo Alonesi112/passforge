@@ -1432,6 +1432,77 @@ html[dir="rtl"] .ticker-track {
   line-height: 1.68;
 }
 
+/* ───────────────────────────── Passphrase generator ───────────────────────────── */
+
+.passphrase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(36px, 4vw, 56px);
+  align-items: start;
+}
+
+.passphrase-copy {
+  padding-top: 8px;
+}
+
+#passphrase-title em {
+  padding-block: 0 0.05em;
+  padding-inline: 0.02em 0.08em;
+  background-image: linear-gradient(
+    transparent 66%,
+    var(--lime) 66%,
+    var(--lime) 94%,
+    transparent 94%
+  );
+  background-repeat: no-repeat;
+}
+
+.passphrase-output {
+  font-size: clamp(1.05rem, 1.65vw, 1.42rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.passphrase-strength {
+  margin-top: 16px;
+}
+
+.pass-bits {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #b9beac;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.pass-bits strong {
+  color: var(--lime);
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.pass-separator-head {
+  flex-wrap: wrap;
+}
+
+.pass-separators {
+  flex-wrap: wrap;
+}
+
+.pass-separators .preset {
+  min-width: 64px;
+}
+
+.pass-toggles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 /* ───────────────────────────── More forges ───────────────────────────── */
 
 .extras-section {
@@ -2874,6 +2945,7 @@ html[lang="ar"] .cta-title {
 }
 
 html[lang="ar"] #extras-title em,
+html[lang="ar"] #passphrase-title em,
 html[lang="ar"] #how-title em {
   padding-block: 0 0.16em;
 }
@@ -3317,6 +3389,37 @@ html[lang="ar"] .cta-btn svg {
 
   .receipt {
     padding: 18px 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .passphrase-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .passphrase-copy {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .pass-toggles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pass-separator-head {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .pass-separators .preset {
+    min-width: 54px;
+    padding: 0 8px;
   }
 }
 

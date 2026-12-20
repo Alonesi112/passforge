@@ -35,6 +35,8 @@ export const MESSAGES = Object.freeze({
     "strength.4": "Strong",
     "strength.5": "Fort Knox",
     "strength.meterValue": "{label}, {bits} bits of entropy",
+    "pass.copyAria": "Copy passphrase to clipboard",
+    "pass.copyCopiedAria": "Passphrase copied to clipboard",
     "announce.passwordGenerated": "New password generated.",
     "announce.noPassword": "No password to copy yet.",
     "announce.copyFailPassword":
@@ -42,6 +44,13 @@ export const MESSAGES = Object.freeze({
     "announce.passwordCopied": "Password copied to clipboard.",
     "announce.passwordFailed":
       "Password generation failed. Secure randomness is unavailable.",
+    "announce.passphraseGenerated": "New passphrase generated.",
+    "announce.noPassphrase": "No passphrase to copy yet.",
+    "announce.copyFailPassphrase":
+      "Couldn't copy automatically. Select the passphrase and copy it manually.",
+    "announce.passphraseCopied": "Passphrase copied to clipboard.",
+    "announce.passphraseFailed":
+      "Passphrase generation failed. Secure randomness is unavailable.",
     "announce.keepOneType": "Keep at least one character type selected.",
     "announce.nameForged": "New name forged.",
     "announce.nameFailed": "Name generation failed. Secure randomness is unavailable.",
@@ -57,6 +66,8 @@ export const MESSAGES = Object.freeze({
     "announce.emailCopied": "Email address copied to clipboard.",
     "error.password":
       "Couldn't generate a password. Open this page in a modern browser with Web Crypto enabled and reload.",
+    "error.passphrase":
+      "Couldn't generate a passphrase. Open this page in a modern browser with Web Crypto enabled and reload.",
     "error.name":
       "Couldn't forge a name. Open this page in a modern browser with Web Crypto enabled and reload.",
     "error.email": "Couldn't forge an email idea. Pick a domain and try again.",
@@ -138,6 +149,27 @@ export const MESSAGES = Object.freeze({
       "اختر اسماً للعب، أو اسم مستخدم، أو فكرة بريد إلكتروني — تُصنع بالطريقة نفسها الخاصة، داخل متصفحك فقط، مثل كلمة مرورك.",
     "copy.copy": "نسخ",
     "copy.copied": "تم النسخ!",
+
+    /* Passphrase generator */
+    "pass.kicker": "مولّد عبارات المرور",
+    "pass.title": "كلمات يمكنك تذكّرها.<br><em>وتبقى صعبة التخمين.</em>",
+    "pass.intro":
+      "كوّن عبارة مرور عشوائية من قائمة محلية تضم 2,411 كلمة إنجليزية شائعة — لا يُجلب شيء ولا يُحفَظ.",
+    "pass.cardTitle": "عبارة المرور الخاصة بك",
+    "pass.outputAria": "عبارة المرور المولّدة",
+    "pass.copyAria": "نسخ عبارة المرور إلى الحافظة",
+    "pass.copyCopiedAria": "تم نسخ عبارة المرور إلى الحافظة",
+    "pass.entropy": "الإنتروبيا",
+    "pass.words": "الكلمات",
+    "pass.wordsSliderAria": "عدد الكلمات",
+    "pass.separator": "الفاصل",
+    "pass.sep.dash": "شرطة",
+    "pass.sep.space": "مسافة",
+    "pass.sep.dot": "نقطة",
+    "pass.options": "الخيارات",
+    "pass.capitalize": "تكبير أول حرف",
+    "pass.addNumber": "إضافة رقم",
+    "pass.regen": "ولّد عبارة مرور أخرى",
 
     "forge.name.kicker": "مولّد الأسماء",
     "forge.name.title": "للألعاب. ولأي شيء آخر.",
@@ -256,6 +288,7 @@ export const MESSAGES = Object.freeze({
       "كلمات مرور قوية، وأسماء، وأفكار بريد إلكتروني. مجاناً للأبد، تُصنَع داخل متصفحك.",
     "footer.navAria": "روابط التذييل",
     "footer.link.generator": "مولّد كلمات المرور",
+    "footer.link.passphrase": "مولّد عبارات المرور",
     "footer.link.more": "أدوات أخرى",
     "footer.link.how": "كيف يعمل",
     "footer.link.math": "الرياضيات",
@@ -275,6 +308,12 @@ export const MESSAGES = Object.freeze({
     "announce.passwordCopied": "تم نسخ كلمة المرور إلى الحافظة.",
     "announce.passwordFailed":
       "فشل توليد كلمة المرور. العشوائية الآمنة غير متاحة.",
+    "announce.passphraseGenerated": "تم توليد عبارة مرور جديدة.",
+    "announce.noPassphrase": "لا توجد عبارة مرور لنسخها بعد.",
+    "announce.copyFailPassphrase":
+      "تعذّر النسخ تلقائياً. حدّد عبارة المرور وانسخها يدوياً.",
+    "announce.passphraseCopied": "تم نسخ عبارة المرور إلى الحافظة.",
+    "announce.passphraseFailed": "فشل توليد عبارة المرور. العشوائية الآمنة غير متاحة.",
     "announce.keepOneType": "أبقِ نوعاً واحداً على الأقل من الأحرف محدّداً.",
     "announce.nameForged": "تم صنع اسم جديد.",
     "announce.nameFailed": "فشل توليد الاسم. العشوائية الآمنة غير متاحة.",
@@ -289,6 +328,8 @@ export const MESSAGES = Object.freeze({
     "announce.emailCopied": "تم نسخ عنوان البريد الإلكتروني إلى الحافظة.",
     "error.password":
       "تعذّر توليد كلمة المرور. افتح هذه الصفحة في متصفح حديث مع تفعيل Web Crypto وأعد التحميل.",
+    "error.passphrase":
+      "تعذّر توليد عبارة المرور. افتح هذه الصفحة في متصفح حديث مع تفعيل Web Crypto وأعد التحميل.",
     "error.name":
       "تعذّر صنع الاسم. افتح هذه الصفحة في متصفح حديث مع تفعيل Web Crypto وأعد التحميل.",
     "error.email": "تعذّر صنع فكرة البريد. اختر نطاقاً وحاول مرة أخرى.",
@@ -354,6 +395,22 @@ export function formatCharacters(count, locale = currentLocale) {
     return `${n.toLocaleString("en-US")} ${arabicPluralForm(n, CHARACTER_FORMS)}`;
   }
   return `${n} ${n === 1 ? "character" : "characters"}`;
+}
+
+const WORD_FORMS = Object.freeze({
+  one: "كلمة",
+  two: "كلمتان",
+  few: "كلمات",
+  many: "كلمة",
+});
+
+/** "4 words" / "4 كلمات" for the passphrase count slider. */
+export function formatWords(count, locale = currentLocale) {
+  const n = Math.round(Number(count) || 0);
+  if (locale === "ar") {
+    return `${n.toLocaleString("en-US")} ${arabicPluralForm(n, WORD_FORMS)}`;
+  }
+  return `${n} ${n === 1 ? "word" : "words"}`;
 }
 
 /* ───────────────────────────── DOM application ───────────────────────────── */

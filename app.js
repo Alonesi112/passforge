@@ -7,7 +7,14 @@ import {
 } from "./generator.js";
 import { generateEmail, generateName } from "./extras.js";
 import {
+  PASSPHRASE_DEFAULTS,
+  PASSPHRASE_LIMITS,
+  estimatePassphraseBits,
+  generatePassphrase,
+} from "./passphrase.js";
+import {
   formatCharacters,
+  formatWords,
   getLocale,
   initI18n,
   readSavedLocale,
@@ -26,6 +33,10 @@ const state = {
   excludeAmbiguous: DEFAULTS.excludeAmbiguous,
   password: "",
   analysis: null,
+  passWords: PASSPHRASE_DEFAULTS.words,
+  passSeparator: PASSPHRASE_DEFAULTS.separator,
+  passCapitalize: PASSPHRASE_DEFAULTS.capitalize,
+  passAddNumber: PASSPHRASE_DEFAULTS.addNumber,
   copyTimer: null,
   announceTimer: null,
   denyTimer: null,
@@ -70,6 +81,17 @@ const els = {
   emailDomain: byId("emailDomain"),
   emailRegenBtn: byId("emailRegenBtn"),
   emailRegenIcon: byId("emailRegenIcon"),
+  passphraseOutput: byId("passphraseOutput"),
+  passCopyBtn: byId("passCopyBtn"),
+  passCopyLabel: byId("passCopyLabel"),
+  passphraseBits: byId("passphraseBits"),
+  passWordSlider: byId("passWordSlider"),
+  passWordValue: byId("passWordValue"),
+  passSeparators: Array.from(document.querySelectorAll(".pass-separators .preset")),
+  passCapitalize: byId("passCapitalize"),
+  passAddNumber: byId("passAddNumber"),
+  passRegenBtn: byId("passRegenBtn"),
+  passRegenIcon: byId("passRegenIcon"),
   langButtons: Array.from(document.querySelectorAll("[data-lang]")),
 };
 
@@ -109,6 +131,24 @@ function readOptions() {
     numbers: state.numbers,
     symbols: state.symbols,
     excludeAmbiguous: state.excludeAmbiguous,
+  };
+}
+
+function clampWordCount(value) {
+  const numeric = Math.round(Number(value));
+  if (!Number.isFinite(numeric)) return PASSPHRASE_DEFAULTS.words;
+  return Math.min(
+    PASSPHRASE_LIMITS.maxWords,
+    Math.max(PASSPHRASE_LIMITS.minWords, numeric),
+  );
+}
+
+function readPassphraseOptions() {
+  return {
+    words: state.passWords,
+    separator: state.passSeparator,
+    capitalize: state.passCapitalize,
+    addNumber: state.passAddNumber,
   };
 }
 
@@ -373,6 +413,7 @@ function flashDenied(input) {
 const forged = {
   name: "",
   email: "",
+  passphrase: "",
 };
 
 function checkedRadioValue(inputs, fallback) {
@@ -394,6 +435,30 @@ function spinForgeIcon(icon, spin) {
   icon.classList.remove("is-spinning");
   void icon.offsetWidth;
   icon.classList.add("is-spinning");
+}
+
+function syncPassControls() {
+  els.passWordValue.textContent = String(state.passWords);
+  els.passWordSlider.value = String(state.passWords);
+
+  const progress =
+    ((state.passWords - PASSPHRASE_LIMITS.minWords) /
+      (PASSPHRASE_LIMITS.maxWords - PASSPHRASE_LIMITS.minWords)) *
+    100;
+  els.passWordSlider.style.setProperty("--pct", `${progress}%`);
+  els.passWordSlider.setAttribute(
+    "aria-valuetext",
+    formatWords(state.passWords, getLocale()),
+  );
+
+  els.passSeparators.forEach((button) => {
+    const active = button.dataset.separator === state.passSeparator;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  els.passCapitalize.checked = state.passCapitalize;
+  els.passAddNumber.checked = state.passAddNumber;
 }
 
 function regenerateName({ announceGeneration = false, animate = true, spin = false } = {}) {
@@ -460,6 +525,31 @@ function regenerateEmail({ announceGeneration = false, animate = true, spin = fa
   }
 }
 
+function regeneratePassphrase({ announceGeneration = false, animate = true, spin = false } = {}) {
+  try {
+    const options = readPassphraseOptions();
+    const passphrase = generatePassphrase(options);
+    const bits = estimatePassphraseBits(options);
+
+    forged.passphrase = passphrase;
+    els.passphraseOutput.classList.remove("is-error");
+    els.passphraseOutput.textContent = passphrase;
+    els.passphraseBits.textContent = String(Math.round(bits));
+    pulseForgeOutput(els.passphraseOutput, animate);
+    resetForgeCopy("passphrase");
+    spinForgeIcon(els.passRegenIcon, spin);
+
+    if (announceGeneration) announce(t("announce.passphraseGenerated"));
+  } catch (error) {
+    console.error("Passforge: passphrase generation failed.", error);
+    forged.passphrase = "";
+    resetForgeCopy("passphrase");
+    els.passphraseOutput.classList.add("is-error");
+    els.passphraseOutput.textContent = t("error.passphrase");
+    announce(t("announce.passphraseFailed"));
+  }
+}
+
 const FORGE_COPY = {
   name: {
     getText: () => forged.name,
@@ -481,6 +571,17 @@ const FORGE_COPY = {
     noTextKey: "announce.noEmail",
     copyFailKey: "announce.copyFailEmail",
     copiedKey: "announce.emailCopied",
+    timer: null,
+  },
+  passphrase: {
+    getText: () => forged.passphrase,
+    button: els.passCopyBtn,
+    label: els.passCopyLabel,
+    idleAriaKey: "pass.copyAria",
+    copiedAriaKey: "pass.copyCopiedAria",
+    noTextKey: "announce.noPassphrase",
+    copyFailKey: "announce.copyFailPassphrase",
+    copiedKey: "announce.passphraseCopied",
     timer: null,
   },
 };
@@ -557,6 +658,7 @@ function syncLangButtons() {
 function refreshLocalizedState() {
   syncLangButtons();
   syncControls();
+  syncPassControls();
   if (state.analysis) {
     renderAnalysis(state.analysis);
   } else if (els.passwordOutput.classList.contains("is-error")) {
@@ -571,6 +673,10 @@ function refreshLocalizedState() {
     els.emailOutput.textContent = t("error.email");
   }
   setForgeCopyState("email", els.emailCopyBtn.classList.contains("is-copied"));
+  if (els.passphraseOutput.classList.contains("is-error")) {
+    els.passphraseOutput.textContent = t("error.passphrase");
+  }
+  setForgeCopyState("passphrase", els.passCopyBtn.classList.contains("is-copied"));
 }
 
 function switchLocale(locale, { persist = true } = {}) {
@@ -673,6 +779,42 @@ els.emailRegenIcon.addEventListener("animationend", () => {
   els.emailRegenIcon.classList.remove("is-spinning");
 });
 
+/* Passphrase generator events */
+
+els.passWordSlider.addEventListener("input", () => {
+  state.passWords = clampWordCount(els.passWordSlider.value);
+  syncPassControls();
+  regeneratePassphrase();
+});
+
+els.passSeparators.forEach((button) => {
+  button.addEventListener("click", () => {
+    state.passSeparator = button.dataset.separator;
+    syncPassControls();
+    regeneratePassphrase();
+  });
+});
+
+els.passCapitalize.addEventListener("change", () => {
+  state.passCapitalize = els.passCapitalize.checked;
+  regeneratePassphrase();
+});
+
+els.passAddNumber.addEventListener("change", () => {
+  state.passAddNumber = els.passAddNumber.checked;
+  regeneratePassphrase();
+});
+
+els.passRegenBtn.addEventListener("click", () => {
+  regeneratePassphrase({ announceGeneration: true, spin: true });
+});
+
+els.passCopyBtn.addEventListener("click", () => copyForged("passphrase"));
+
+els.passRegenIcon.addEventListener("animationend", () => {
+  els.passRegenIcon.classList.remove("is-spinning");
+});
+
 if (els.ctaBtn) {
   els.ctaBtn.addEventListener("click", () => {
     regenerate({ announceGeneration: true });
@@ -709,6 +851,8 @@ if (els.year) {
 
 syncLangButtons();
 syncControls();
+syncPassControls();
 regenerate({ animate: false });
 regenerateName({ animate: false });
 regenerateEmail({ animate: false });
+regeneratePassphrase({ animate: false });

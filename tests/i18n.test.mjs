@@ -12,6 +12,7 @@ import {
   applyLocale,
   arabicPluralForm,
   formatCharacters,
+  formatWords,
   getLocale,
   initI18n,
   isRtl,
@@ -109,7 +110,7 @@ test("language switch markup and LTR-safe outputs are present in index.html", ()
   assert.match(html, /passforge\.lang/);
 
   // Generated outputs stay left-to-right inside an RTL Arabic page.
-  for (const id of ["passwordOutput", "nameOutput", "emailOutput"]) {
+  for (const id of ["passwordOutput", "passphraseOutput", "nameOutput", "emailOutput"]) {
     const tag = html.match(new RegExp(`<output[^>]*id="${id}"[^>]*>`));
     assert.ok(tag, `output #${id} not found`);
     assert.match(tag[0], /dir="ltr"/, `#${id} must be dir="ltr"`);
@@ -180,6 +181,13 @@ test("Arabic plural forms and character-count formatting", () => {
   assert.equal(formatCharacters(24, "ar"), "24 حرفاً");
   assert.equal(formatCharacters(64, "ar"), "64 حرفاً");
   assert.equal(formatCharacters(103, "ar"), "103 أحرف");
+
+  assert.equal(formatWords(1, "en"), "1 word");
+  assert.equal(formatWords(4, "en"), "4 words");
+  assert.equal(formatWords(1, "ar"), "1 كلمة");
+  assert.equal(formatWords(2, "ar"), "2 كلمتان");
+  assert.equal(formatWords(4, "ar"), "4 كلمات");
+  assert.equal(formatWords(11, "ar"), "11 كلمة");
 });
 
 /* ───────────────────────────── Locale state + persistence ───────────────────────────── */
